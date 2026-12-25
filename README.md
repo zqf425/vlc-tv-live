@@ -1,10 +1,32 @@
 # VLC 电视直播插件
 
-在 VLC 里一键加载公开 IPTV 播放列表。插件本身不依赖本地 m3u 文件，也不需要 Node、Python 或其它外部程序。
+在 VLC 里播放本地 IPTV 列表，也可以切换公开在线列表。插件不需要 Node、Python 或其它外部程序。
 
-当前版本：`tv_live.lua` v2.0
+当前版本：`tv_live.lua` v2.1
 
-## 支持的列表
+## 本地播放源
+
+打开 `tv_live.lua`，修改顶部两个配置：
+
+```lua
+local LOCAL_DIR     = "E:/IPTV"
+local DEFAULT_FILE  = "merged.m3u"
+```
+
+- `LOCAL_DIR`：本地 m3u / m3u8 所在目录。Windows 请写成 `E:/IPTV` 这种正斜杠路径
+- `DEFAULT_FILE`：点击插件时优先播放的文件
+- 把 `LOCAL_DIR` 留空 `""` 时，只使用在线列表
+
+本仓库默认已指向 `E:/IPTV`。该目录下当前可用文件包括：
+
+- `merged.m3u`
+- `channels.m3u`
+- `cn_raw.m3u`
+- `iptv4_raw.m3u`
+
+插件会自动列出该目录里所有 `.m3u` / `.m3u8` 文件。
+
+## 在线列表
 
 | 菜单项 | 来源 |
 |---|---|
@@ -13,20 +35,21 @@
 | 新闻频道 | iptv-org 新闻列表 |
 | 全部公开频道 | iptv-org 总列表 |
 
-这些列表由 iptv-org 公开维护。频道能否播放取决于当时的公开流是否可用。
+本地源不可用时，插件会自动改播「中国频道」。
 
 ## 环境要求
 
 - VLC 3.0 及以上（已在 Windows + VLC 3.0.24 验证）
-- 能访问 `iptv-org.github.io` 以及列表中的直播地址
+- 使用在线列表时，需要能访问对应公开地址
 
 ## 安装
 
 ### 方法一：一键安装（Windows）
 
 1. 下载本仓库
-2. 双击 `install.bat`
-3. 重启 VLC
+2. 如需改本地目录，先编辑 `tv_live.lua` 顶部的 `LOCAL_DIR`
+3. 双击 `install.bat`
+4. 重启 VLC
 
 ### 方法二：手动安装
 
@@ -36,28 +59,27 @@
    - macOS：`~/Library/Application Support/org.videolan.vlc/lua/extensions/`
    - Linux：`~/.local/share/vlc/lua/extensions/`
 
-   如果 `extensions` 目录不存在，先自己创建。
-
 2. 重启 VLC
 
 ## 使用
 
 1. 打开 VLC
 2. 菜单选择 **视图 → 扩展 → 电视直播**
-3. 插件会立即加载默认的「中国频道」列表并开始播放
-4. 再次打开该菜单，可切换到华语、新闻或全部公开频道
+3. 若本地默认文件存在，会立即播放 `merged.m3u`
+4. 再次打开该菜单，可切换其它本地文件或在线列表
+
+本地项会显示为 `[本地] merged.m3u` 这种名称。
 
 ## 说明
 
-- 发给别人时，只需要 `tv_live.lua` 这一个文件
-- 不需要准备本地播放源，也不需要改路径
+- 发给别人时，改好 `LOCAL_DIR` 后只需提供 `tv_live.lua`
 - 本仓库不提供 `.vle` 包；部分 VLC 构建缺少 zip 模块，直接安装 `.lua` 更稳妥
 
 ## 已知限制
 
+- 本地文件必须是 VLC 能打开的 m3u / m3u8
 - 公开直播地址可能失效，某个频道打不开时换下一个即可
-- 列表内容由上游维护，频道数量会变化
-- 需要网络；离线无法加载这些列表
+- 在线列表内容由上游维护，频道数量会变化
 
 ## 文件
 
